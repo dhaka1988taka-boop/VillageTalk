@@ -15,6 +15,12 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      - name: Create release signing key
+        run: |
+          keytool -genkeypair -v -keystore android/app/villagetalk-release.keystore \
+            -alias villagetalk -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass villagetalk2026 -keypass villagetalk2026 \
+            -dname "CN=VillageToone, O=NorthStar Trade Links LLC, L=Eau Claire, ST=WI, C=US"
       - name: Build the app
         working-directory: android
         env: { VCODE: '${{ github.run_number }}' }
