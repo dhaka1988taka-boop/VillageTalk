@@ -18,10 +18,11 @@ jobs:
       - name: Build the app
         working-directory: android
         env: { VCODE: '${{ github.run_number }}' }
-        run: gradle assembleRelease --no-daemon
+        run: gradle assembleRelease bundleRelease --no-daemon
       - name: Publish the APK
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk VillageTalk.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab VillageTalk.aab
           gh release delete village-talk-android --yes --cleanup-tag || true
-          gh release create village-talk-android VillageTalk.apk --title "Village Talk for Android" --notes "Install the APK on Android. Offline chat, walkie-talkie, voice notes, encrypted."
+          gh release create village-talk-android VillageTalk.apk VillageTalk.aab --title "Village Talk for Android" --notes "APK: install directly. AAB: for Google Play internal testing."
