@@ -1,0 +1,28 @@
+workflows:
+  ios-unsigned:
+    name: Village Talk iOS (unsigned)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: 16.2
+    scripts:
+      - name: Generate Xcode project with XcodeGen
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build unsigned .ipa
+        script: |
+          set -e
+          xcodebuild -project VillageTalk.xcodeproj \
+            -scheme VillageTalk \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath $CM_BUILD_DIR/VillageTalk.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+          mkdir -p $CM_BUILD_DIR/Payload
+          cp -R $CM_BUILD_DIR/VillageTalk.xcarchive/Products/Applications/VillageTalk.app $CM_BUILD_DIR/Payload/
+          cd $CM_BUILD_DIR
+          zip -r VillageTalk.ipa Payload
+    artifacts:
+      - $CM_BUILD_DIR/VillageTalk.ipa
