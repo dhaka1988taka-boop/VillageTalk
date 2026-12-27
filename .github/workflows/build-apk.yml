@@ -1,0 +1,27 @@
+name: Build Village Talk Android
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/build-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Build the app
+        working-directory: android
+        env: { VCODE: '${{ github.run_number }}' }
+        run: gradle assembleRelease --no-daemon
+      - name: Publish the APK
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk VillageTalk.apk
+          gh release delete village-talk-android --yes --cleanup-tag || true
+          gh release create village-talk-android VillageTalk.apk --title "Village Talk for Android" --notes "Install the APK on Android. Offline chat, walkie-talkie, voice notes, encrypted."
