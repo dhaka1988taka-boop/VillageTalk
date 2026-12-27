@@ -1,0 +1,32 @@
+name: VillageTalk
+options:
+  bundleIdPrefix: com.villagetoone
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  VillageTalk:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.villagetoone.villagetalk
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Village Talk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {UIColorName: ""}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        NSMicrophoneUsageDescription: Village Talk records your voice for voice notes and the walkie-talkie.
+        NSLocationWhenInUseUsageDescription: Village Talk shares your location only when you tap Share location.
+        NSLocalNetworkUsageDescription: Village Talk finds nearby phones and your laptop so you can talk without internet.
+        NSBluetoothAlwaysUsageDescription: Village Talk uses Bluetooth to reach nearby phones without internet.
+        NSBonjourServices: [_vtalk._tcp, _vtalk._udp]
